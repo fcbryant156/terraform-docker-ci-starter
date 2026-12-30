@@ -1,0 +1,15 @@
+environment     = "dev"
+location        = "eastus2"
+container_image = "myregistry.azurecr.io/status-service:1.0.0"
+
+container_registry = {
+  id           = "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.ContainerRegistry/registries/myregistry"
+  login_server = "myregistry.azurecr.io"
+}
+
+# Optional: trust one GitHub environment to deploy. See the README for the format.
+# github_oidc_subject = "repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:dev"
+
+tags = {
+  owner = "platform-team"
+}

@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: status-service:${APP_VERSION:-dev}
+    environment:
+      APP_NAME: status-service
+      APP_ENVIRONMENT: local
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
